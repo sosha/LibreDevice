@@ -1,6 +1,7 @@
 # Shell scripts must keep LF endings for WSL/Linux bash
 *.sh text eol=lf
 *.bash text eol=lf
+*.patch text eol=lf
 
 # Binary artifacts
 *.fd binary
