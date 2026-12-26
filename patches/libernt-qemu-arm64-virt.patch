@@ -1,0 +1,29 @@
+diff --git a/media/boot/arm64_boot_media.cmake b/media/boot/arm64_boot_media.cmake
+index 8f717511..3f0652a0 100644
+--- a/media/boot/arm64_boot_media.cmake
++++ b/media/boot/arm64_boot_media.cmake
+@@ -103,4 +103,24 @@ if(ARCH STREQUAL "arm64")
+ 
+         message(STATUS "ARM64: Nintendo Switch SD card enabled")
+     endif()
++    
++    # QEMU arm64-virt profile (added for Phase 0 validation / Issue #1)
++    option(QEMU_ARM64_VIRT_SUPPORT "Enable QEMU virt profile for ARM64 emulation" OFF)
++    option(QEMU_ARM64_VIRT_PROFILE "Define QEMU virt profile settings" OFF)
++    
++    if(QEMU_ARM64_VIRT_SUPPORT)
++        set(QEMU_ARM64_VIRT_PROFILE ON)
++        
++        set(QEMU_EFI ON)
++        set(QEMU_EFI_FILE "QEMU_EFI.fd")
++        set(QEMU_EFI_ARGS "-drive if=pflash,format=raw,file=QEMU_EFI.fd")
++        set(QEMU_DTB "virt.dtb")
++        set(QEMU_DTB_ARGS "-device virtio-mmio,chardev=virtio-0-0-0-0")
++        set(QEMU_KERNEL "virt")
++        set(QEMU_KERNEL_CMDLINE "console=ttyAMA0 root=/dev/vda rootwait rootwait")
++        set(QEMU_CPU "cortex-a53")
++        set(QEMU_CPU_COUNT 4)
++        set(QEMU_MEMORY "2048M")
++    endif()
+ endif()
++

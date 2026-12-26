@@ -17,7 +17,7 @@
 - Gate: If QEMU does not boot to a kernel prompt, stop and report — the pipeline has a defect independent of MT6795.
 
 **Expected deliverables:**
-- File modifications/additions to `media/boot/arm64_boot_media.cmake` (profile block, build options).
+- File modifications/additions to `media/boot/arm64_boot_media.cmake` (profile block, build options) — draft saved as `patches/libernt-qemu-arm64-virt.patch`.
 - Serial console output from qemu boot attempt.
 - Verdict: BOOT / NO_BOOT with stopping point.
 

@@ -41,6 +41,10 @@ qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m 2048M -nographic \
 
 Run with `bash phase0_qemu_boot.sh` (optional env overrides: `BOOT_IMAGE`, `AAVMF_CODE`, `AAVMF_VARS_SRC`, `TIMEOUT`, `KERNEL`, `INITRD`, `DTB`, `APPEND`).
 
+The Issue #1 (0.1) CMake profile draft for `LiberNT/media/boot/arm64_boot_media.cmake` is
+stored as `patches/libernt-qemu-arm64-virt.patch` (see `patches/README.md`); it was not used
+for the verified boot above and has not been pushed to upstream `LiberNT/LiberNT`.
+
 ### Why USB storage instead of virtio-blk
 
 The image's BCD stores the ARC boot path `multi(0)disk(0)rdisk(1)partition(2)`.
