@@ -1,0 +1,3 @@
+[submodule "edk2-mtk2"]
+	path = edk2-mtk2
+	url = https://github.com/linux-mediatek/edk2-mtk

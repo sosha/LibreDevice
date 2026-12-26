@@ -1,0 +1,125 @@
+[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+
+LiberNT Boot Manager, firmware EDK II revision 0x00010000, UEFI 2.70
+Serial port 1 of 1: 1/4, 38400 baud <- this port
+UDP log broadcast to port 6666 on 1 network adapters
+BCD store \EFI\LiberNT\Boot\BCD: 2 entries, 0 tools, timeout 3 s
+  Entry 1: LiberNT (default)
+  Entry 2: LiberNT (screen boot log)
+
+LiberNT did not finish starting the last 3 times; starting Safe mode.
+Boot manager: 3 unfinished starts of LiberNT, starting Safe mode
+Boot manager: starting LiberNT with Safe mode
+
+LiberNT OS Loader, firmware EDK II revision 0x00010000, UEFI 2.70
+Serial port 1 of 1: 1/4, 38400 baud <- this port
+UDP log broadcast to port 6666 on 1 network adapters
+OS loader: describing the platform
+[EUART] init: override=0x0000000000000000 override-interface=unknown
+[EUART] detect: begin
+[EUART] SPCR: search
+[EUART] SPCR: rev=0x02 len=0x00000050 oem=BOCHS table=BXPC oemrev=0x00000001 creator=BXPC creatorrev=0x00000001
+[EUART] SPCR: type=0x03 space=0x00 addr=0x0000000009000000
+[EUART] SPCR: interface=pl011
+[EUART] detect: base=0x0000000009000000 interface=pl011 ready=0
+[EUART] init: done base=0x0000000009000000 interface=pl011 ready=1
+OS loader: reading the memory map
+OS loader: allocating the loader stack
+OS loader: switching to the loader stack at 00000000B7225000
+OS loader: selecting the boot entry
+OS loader: reading the boot entry
+OS loader: system root \Windows\, options SOS DEBUG DEBUGPORT=COM1 BAUDRATE=115200 KDWATCHDOG=0 DEBUGPORT=FILE SAFEBOOT:MINIMAL LASTSTARTFAILED
+OS loader: loading the SYSTEM hive
+OS loader: loading ntoskrnl.exe and hal.dll
+OS loader: loading the NLS files
+OS loader: loading the boot drivers
+OS loader: preparing the kernel address space
+OS loader: handing over, boot device multi(0)disk(0)rdisk(1)partition(2), hal device multi(0)disk(0)rdisk(1)partition(1)
+OS loader: nt path \Windows\, options SOS DEBUG DEBUGPORT=COM1 BAUDRATE=115200 KDWATCHDOG=0 DEBUGPORT=FILE SAFEBOOT:MINIMAL LASTSTARTFAILED
+OS loader: entry FFFFF800B4BF8CE0, loader block FFFFF800B70CE000, arc disks FFFFF800B70CF310, registry 1781760 bytes at FFFFF800B6D67000
+[    0.000000] KDLOGWD: disabled, timeout 0 seconds
+[    0.000000] (ntos\hal\armcommon\acpi\halacpi.c:914) HAL: ACPI MCFG[0] Segment 0 Buses 0-255 Base 4010000000
+[    0.000000] (hal\arch\common\acpi\tables.c:936) ACPI v5.1-5.1_B detected. Tables: [XSDT] [APIC] [GTDT] [SPCR] [FACP] [IORT] [PPTT] [MCFG]
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:993) [arm64][GIC] GIC probe: PFR0.GIC=0 SRE=0 PIDR2=0x0000002b ARCHREV=2
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:995) [arm64][GIC] Using GICv2 legacy (GICC) CPU interface
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:603) [arm64][GIC] Initializing distributor (version=2, sysregs=0)
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:616) [arm64][GIC] GICD typer=0x00000068 lines=288 nregs=9
+[    0.000000] (ntos\hal\armcommon\gic\gicv2.c:358) [arm64][GICv2] SPI targets set to CPU0
+[    0.000000] (ntos\hal\armcommon\gic\gicv2.c:122) [arm64][GICv2] Saved PPI enables: 0x0800ffff
+[    0.000000] (ntos\hal\armcommon\gic\gicv2.c:158) [arm64][GICv2] Restored PPI enables: 0x0800ffff
+[    0.000000] (ntos\hal\armcommon\gic\gicv2.c:162) [arm64][GICv2] SGI/PPI bank configured with preserved enables
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:710) [arm64][GIC] Distributor initialized and enabled
+[    0.000000] (ntos\hal\armcommon\gic\gicv2.c:92) [arm64][GICv2] CPU interface initialized (PMR=0xFF, CTLR=0x1)
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:901) [arm64][GIC] Version detection complete:
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:902) [arm64][GIC]   Architecture: GICv2
+[    0.000000] (ntos\hal\armcommon\gic\gic_init.c:904) [arm64][GIC]   Interrupt lines: 288 (max SPI INTID: 287)
+[    0.003830] (sdk\include\libernt\drivers\bootvid\framebuf.c:725) Boot Display not found
+[    0.071898] (drivers\base\bootvid\framebuf\bootvid.c:963) Boot framebuffer does not exist!
+[    0.128748] (ntos\ke\arm64\stubs.c:711) [arm64] KeStartAllProcessors: Max=64 (numproc=0 bootproc=0)
+[    0.186214] (ntos\ke\arm64\stubs.c:816) [arm64] KeStartAllProcessors: Attempting to start CPU 1
+[    0.241977] (ntos\hal\armcommon\gic\gicv2.c:307) [arm64][GICv2] CPU 1 target bit 0x02
+[    0.281508] (ntos\ke\arm64\stubs.c:851) [arm64] KeStartAllProcessors: CPU 1 started successfully
+[    0.356144] (ntos\ke\arm64\stubs.c:816) [arm64] KeStartAllProcessors: Attempting to start CPU 2
+[    0.411641] (ntos\hal\armcommon\gic\gicv2.c:307) [arm64][GICv2] CPU 2 target bit 0x04
+[    0.472769] (ntos\ke\arm64\stubs.c:851) [arm64] KeStartAllProcessors: CPU 2 started successfully
+[    0.533620] (ntos\ke\arm64\stubs.c:816) [arm64] KeStartAllProcessors: Attempting to start CPU 3
+[    0.593170] (ntos\hal\armcommon\gic\gicv2.c:307) [arm64][GICv2] CPU 3 target bit 0x08
+[    0.662678] (ntos\ke\arm64\stubs.c:851) [arm64] KeStartAllProcessors: CPU 3 started successfully
+[    0.726987] (ntos\ke\arm64\stubs.c:816) [arm64] KeStartAllProcessors: Attempting to start CPU 4
+[    0.781087] (ntos\ke\arm64\stubs.c:822) [arm64] KeStartAllProcessors: HalStartNextProcessor failed for CPU 4
+[    0.841704] (ntos\ke\arm64\stubs.c:875) [arm64] KeStartAllProcessors: Successfully started 3 APs
+[0m[s[999;999H[6n[u[    1.625175] (drivers\usb\usbdwc2\usbdwc2.c:3063) [DWC2] DriverEntry status=00000000
+[    1.922169] ACPI: RSDP 0x0000000040432230 000024 (v02 ROS   )
+[    1.969314] ACPI: XSDT 0x00000000B843FE98 000064 (v01 BOCHS  BXPC     00000001      01000013)
+[    2.021767] ACPI: FACP 0x00000000B843FA98 00010C (v05 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.085559] ACPI: DSDT 0x00000000B8437518 0014A2 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.119595] ACPI: APIC 0x00000000B843FC18 00018C (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.194201] ACPI: PPTT 0x00000000B843D898 000088 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.247231] ACPI: GTDT 0x00000000B843E818 000060 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.306847] ACPI: MCFG 0x00000000B843E918 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.363021] ACPI: SPCR 0x00000000B843FF98 000050 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.427922] ACPI: DBG2 0x00000000B843E418 000057 (v00 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.484189] ACPI: IORT 0x00000000B843E718 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    2.625261] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    2.922104] (ntos\hal\armcommon\halarm64.c:1506) [arm64][PCI]   I/O ports 0x0+0x10000 decode at CPU 0x3eff0000
+[    2.991875] (ntos\hal\armcommon\halarm64.c:1506) [arm64][PCI]   Memory 0x10000000+0xfff0000000 decode at CPU 0x10000000
+[    3.063410] (ntos\hal\armcommon\halarm64.c:1622) [arm64][PCI] ACPI PCI Root Bridge: Segment=0 Bus=0 BusRange=[0-255]
+[    3.132845] (ntos\hal\armcommon\halarm64.c:1627) [arm64][PCI]   Config Space Base: 0x4010000000 (_CBA)
+[    3.187538] (ntos\hal\armcommon\halarm64.c:1638) [arm64][PCI]   IO Window: [0x0 - 0xffff]
+[    3.242613] (ntos\hal\armcommon\halarm64.c:1645) [arm64][PCI]   Memory Window: [0x10000000 - 0xffffffffff]
+[    3.312914] (ntos\hal\armcommon\halarm64.c:1661) [arm64][PCI]   _OSC: Status=0x0 Control=0x10 Grant=0x10 (OK)
+[    3.372144] (ntos\hal\armcommon\halarm64.c:1666) [arm64][PCI]   ARM64 HAL will use _CBA for config-space access while MCFG is unavailable.
+[    4.047212] (drivers\bus\pci\pdo.c:5987) PCI PDO: calling PciPdoEnableMsix MessageCount=5 Vector[0]=80 Affinity[0]=0xf
+[    4.139001] (ntos\hal\armcommon\halarm64.c:1910) [arm64][HAL] HalGetMsiMessageAddressEx: ReqId=0x0010 Vec=80 Aff=0xf Msg=0/16
+[    4.207177] (ntos\hal\armcommon\halarm64.c:1963) [arm64][HAL] HalGetMsiMessageAddressEx: GICv2m fallback Vec=80 -> SPI=80 Addr=0x8020040
+[    4.281840] (drivers\bus\pci\pdo.c:109) PCI PDO: ARM64 MSI route RID 0x0010 vector 80 affinity 0xf address 0x0000000008020040 data 0x0050
+[    4.363871] (ntos\hal\armcommon\halarm64.c:1910) [arm64][HAL] HalGetMsiMessageAddressEx: ReqId=0x0010 Vec=81 Aff=0xf Msg=1/16
+[    4.429607] (ntos\hal\armcommon\halarm64.c:1963) [arm64][HAL] HalGetMsiMessageAddressEx: GICv2m fallback Vec=81 -> SPI=81 Addr=0x8020040
+[    4.488325] (drivers\bus\pci\pdo.c:109) PCI PDO: ARM64 MSI route RID 0x0010 vector 81 affinity 0xf address 0x0000000008020040 data 0x0051
+[    4.583753] (ntos\hal\armcommon\halarm64.c:1910) [arm64][HAL] HalGetMsiMessageAddressEx: ReqId=0x0010 Vec=82 Aff=0xf Msg=2/16
+[    4.685331] (ntos\hal\armcommon\halarm64.c:1963) [arm64][HAL] HalGetMsiMessageAddressEx: GICv2m fallback Vec=82 -> SPI=82 Addr=0x8020040
+[    4.780753] (drivers\bus\pci\pdo.c:109) PCI PDO: ARM64 MSI route RID 0x0010 vector 82 affinity 0xf address 0x0000000008020040 data 0x0052
+[    4.863058] (ntos\hal\armcommon\halarm64.c:1910) [arm64][HAL] HalGetMsiMessageAddressEx: ReqId=0x0010 Vec=83 Aff=0xf Msg=3/16
+[    4.915587] (ntos\hal\armcommon\halarm64.c:1963) [arm64][HAL] HalGetMsiMessageAddressEx: GICv2m fallback Vec=83 -> SPI=83 Addr=0x8020040
+[    4.948454] (drivers\bus\pci\pdo.c:109) PCI PDO: ARM64 MSI route RID 0x0010 vector 83 affinity 0xf address 0x0000000008020040 data 0x0053
+[    5.038298] (ntos\hal\armcommon\halarm64.c:1910) [arm64][HAL] HalGetMsiMessageAddressEx: ReqId=0x0010 Vec=84 Aff=0xf Msg=4/16
+[    5.163862] (ntos\hal\armcommon\halarm64.c:1963) [arm64][HAL] HalGetMsiMessageAddressEx: GICv2m fallback Vec=84 -> SPI=84 Addr=0x8020040
+[    5.235009] (drivers\bus\pci\pdo.c:109) PCI PDO: ARM64 MSI route RID 0x0010 vector 84 affinity 0xf address 0x0000000008020040 data 0x0054
+[    5.333739] (drivers\bus\pci\pdo.c:5991) PCI PDO: PciPdoEnableMsix returned 0x00000000
+[    5.437654] (drivers\usb\usbxhci\usbxhci.c:10913) usbxhci: intr0 interrupt moderation 125000 ns
+[    6.672120] (ntos\kd64\kddump.c:780) KD: Crash dump storage: partition 68157440, cluster 4096, sector 512, extents 1
+[    6.737841] (ntos\kd64\kddump.c:781) KD: Crash dump first extent: VCN 0 to 65315, LCN 402655, disk byte 1717432320
+[    6.818349] (ntos\kd64\kddump.c:631) KD: Crash dump target initialized (file-backed fallback, summary dump, 267527168 bytes available, 0 required for full)
+[    7.947807] (drivers\directx\softgpu\platform_root.c:1188) SOFTGPU: no POST framebuffer; starting headless 1024x768 software output
+[    8.172130] (drivers\directx\dxgkrnl\adapter.c:15795) DXGKRNL: DxgkAdapterStart: adapter FFFF8200001DD1A0 LUID=00000000-000003f3 service=\REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\BASICDISPLAY sources=1 (basic display fallback)
+[    8.547138] (drivers\directx\dxgkrnl\display.c:7634) DXGKRNL: DISPLAY_BRIDGE: adapter FFFF8200001DD1A0 desktop ready 1024x768 (scanout)
+[    8.791632] (drivers\directx\dxgkrnl\adapter.c:15795) DXGKRNL: DxgkAdapterStart: adapter FFFF8200006011A0 LUID=00000000-000003f4 service=\REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\BASICRENDER sources=0 (basic render)
+[    9.523895] (ntos\po\pobutton.c:314) System button 0x1 watched on \??\ACPI#PNP0C0C#0#{4afa3d53-74a7-11d0-be5e-00a0c9062857}
+[   10.047516] (dll\ntdll\ldr\ldrinit.c:3235) LDR: Current directory \SystemRoot\System32\ is not opened (0xc000003a)
+[   10.703540] (base\system\autochk\autochk.c:453) AUTOCHK: Checking \??\C:
+[   19.125503] (ntos\kd64\kddump.c:780) KD: Crash dump storage: partition 68157440, cluster 4096, sector 512, extents 1
+[   19.190624] (ntos\kd64\kddump.c:781) KD: Crash dump first extent: VCN 0 to 65315, LCN 402655, disk byte 1717432320
+[   19.288718] (ntos\kd64\kddump.c:631) KD: Crash dump target initialized (file-backed fallback, summary dump, 267527168 bytes available, 0 required for full)
+[   30.000171] (subsystems\win\win32k\gdi\ntgdi\d3dkmt.c:577) DxStartupDxgkInt: Entry
+[   30.125769] (subsystems\win\win32k\reactx\ntddraw\ddraw.c:52) DxDdStartupDxGraphics: WDDM build, legacy dxg.sys path disabled

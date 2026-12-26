@@ -1,0 +1,18 @@
+total 11M
+-rw-r--r-- 1 jules jules  32K Oct 23 21:46 ANT_RAM_CODE_E1.BIN
+-rw-r--r-- 1 jules jules  33K Oct 23 21:46 ANT_RAM_CODE_E2.BIN
+-rw-r--r-- 1 jules jules 199K Oct 23 21:46 PR1877205_s3708r_Gionee5801_00000009.img
+-rw-r--r-- 1 jules jules 199K Oct 23 21:46 PR1967114_s3718r_Gionee5801_00000027.img
+-rw-r--r-- 1 jules jules 229K Oct 23 21:48 WIFI_RAM_CODE_MT6630
+-rw-r--r-- 1 jules jules   95 Oct 23 21:46 WMT.cfg
+-rw-r--r-- 1 jules jules   80 Oct 23 21:46 WMT_SOC.cfg
+-rw-r--r-- 1 jules jules 4.7K Oct 23 21:46 catcher_filter_1_lwg_n.bin
+-rw-r--r-- 1 jules jules 1.3M Oct 23 21:46 dsp_1_lwg_n.bin
+-rw-r--r-- 1 jules jules 6.0K Oct 23 21:46 md32_d.bin
+-rw-r--r-- 1 jules jules  11K Oct 23 21:46 md32_p.bin
+-rw-r--r-- 1 jules jules 8.8M Oct 23 21:48 modem_1_lwg_n.img
+-rw-r--r-- 1 jules jules   91 Oct 23 21:46 mt6630_ant_m1.cfg
+-rw-r--r-- 1 jules jules  68K Oct 23 21:46 mt6630_patch_e1_hdr.bin
+-rw-r--r-- 1 jules jules  41K Oct 23 21:46 mt6630_patch_e2_hdr.bin
+-rw-r--r-- 1 jules jules  11K Oct 23 21:46 mt6630_patch_e3_0_hdr.bin
+-rw-r--r-- 1 jules jules  65K Oct 23 21:46 mt6630_patch_e3_1_hdr.bin

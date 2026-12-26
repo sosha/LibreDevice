@@ -1,0 +1,35 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = MT6795Dxe
+  FILE_GUID                      = 2D5D5E1A-5C3C-4C6C-9E5E-3D5B5E1A5C3C
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MT6795DxeEntryPoint
+
+[Sources]
+  MT6795Dxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  MediaTekPkg/MediaTekPkg.dec
+  MT6795Pkg/MT6795.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DebugLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  PcdLib
+  UefiDriverEntryPoint
+
+[Guids]
+  gFdtTableGuid
+
+[Pcd]
+  gMT6795SoCPkgTokenSpaceGuid.PcdDeviceTreeStore
+
+[Depex]
+  TRUE

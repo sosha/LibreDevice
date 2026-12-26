@@ -1,0 +1,42 @@
+BLU Pure XL — lk.bin status: **FOUND** (2026-11-28)
+
+The earlier version of this file said lk.bin was missing and guessed the panel
+from the DTB. That guess was wrong. Corrected below.
+
+## Where lk.bin is
+
+`STUFF/ROMS/Gionee_E8_0301_T5391.zip` →
+`Gionee_E8_0301_T5391/Firmware/lk.bin` (271,128 bytes)
+
+The same ROM also contains the correct `MT6795_Android_scatter.txt`,
+`preloader_gionee6795_lwt_l1.bin`, `boot.img`, `recovery.img`, `logo.bin`,
+and `secro.img`. The BLU stock zip only has `boot.img` + `system.img`.
+
+## What lk.bin proves
+
+- **Panel: `gn_smd_s6e3ha0_wqhd`** — Samsung S6E3HA0, 1440×2560 (WQHD),
+  DSI **command mode**. This is the only panel driver name in LK and in the
+  stock kernel image.
+- The old guess `r63417_fhd_dsi_vdo` / `nt35590_fhd_dsi_vdo` is wrong
+  (FHD, video mode, different controller). Do not build for it.
+- LK contains a framebuffer: `videolfb - fb_base`, `videolfb - vram`,
+  `videolfb - lcmname`, `[LCM] resolution`, `[LCM] DSI Mode: CMD_MODE`.
+- LK builds the cmdline fragment `lcm=%1d-%s`, i.e. `lcm=1-gn_smd_s6e3ha0_wqhd`.
+- LK has fastboot: `=> FASTBOOT mode...`, `fastboot: processing commands`,
+  `oem append-cmdline`, `oem reboot-recovery`.
+- LK's default console is `console=ttyMT3,921600n1` → probe **UART3 at
+  0x11005000** first, then UART0 at 0x11002000.
+
+## What is still unknown
+
+- Touch controller: LK strings do not identify it. Check the booted Android
+  with `getevent -l` and `dmesg | grep -i touch`, or the DWS/board files.
+- The exact S6E3HA0 init sequence. The kernel source zip in `STUFF` is the
+  `lcsh6795_lwt_cu` project and does **not** contain this panel driver.
+  Options: find the Gionee E8 kernel tree, reverse the stock kernel's LCM
+  struct, or capture DSI traffic.
+
+## Action
+
+Treat `lk.bin` as the hardware source of truth for display and console.
+Use `device/blu-pure-xl/scatter.txt` for flashing. See `PLAN.md` §2.3.

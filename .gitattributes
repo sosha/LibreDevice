@@ -1,0 +1,10 @@
+# Shell scripts must keep LF endings for WSL/Linux bash
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Binary artifacts
+*.fd binary
+*.qcow2 binary
+*.dtb binary
+*.bin -text
+*.pyc binary
