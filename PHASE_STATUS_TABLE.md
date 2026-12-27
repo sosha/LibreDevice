@@ -5,7 +5,7 @@
 | Phase | Gate | Result | Next action |
 | --- | --- | --- | --- |
 | 0 — QEMU arm64-virt boot | LiberNT OS Loader + kernel reach prompt/userland in `qemu-system-aarch64 -M virt` | **PASS (BOOT)** — AAVMF UEFI boot of `LiberNT.img` via USB storage reached `ntoskrnl.exe`, `AUTOCHK`, `DXGKRNL`, Win32k; no fatal error. See `PHASE0_QEMU_RESULT.md` and `phase0_qemu_boot.sh`. | Proceed to Phase 1; QEMU profile validation (Issue #5) also PASS. |
-| 1 — Preloader signature analysis | Verdict on BootROM signature verification | PENDING | Parse `MMM\x03` block at offset 0x044 of `gionee6795`. |
+| 1 — Preloader signature analysis | Verdict on BootROM signature verification | **UNSIGNED (block 2)** | `MMMv3` type-7 block at offset 0x044 dumped: size 100 bytes; bytes are `MMM.d...........` + all zeros except `0x1388` (5000) at offset 0x94–0x99. No hash magic, no ASN.1 DER, no digest-sized non-zero region. See `MT6795_phone_data/mmmpy_analysis.md`. BootROM consumption of block 2 remains UNVERIFIED (no MediaTek docs/source consulted). |
 | 2 — Phone DTB acquisition | Exact BLU Pure XL DTB (no mainline substitution) | BLOCKED ON USER (stock DTB blob present) | Decompile and confirm GIC/MMSC/PSCI/UART nodes. |
 | 3 — MT6795 platform package skeleton | `MT6795Pkg` builds an FD | PENDING | Choose `PlatformAppendDtb` vs `mkbootimg --dtb_offset`. |
 | 4 — DTB installation DXE driver | `InstallConfigurationTable(&FDT_TABLE_GUID, Dtb)` verified | PENDING | Verify `gFdtTableProtocolGuid` / `FDT_TABLE_GUID` value. |
