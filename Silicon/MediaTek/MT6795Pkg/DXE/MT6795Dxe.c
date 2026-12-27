@@ -25,9 +25,14 @@
 
 #define FDT_MAGIC     0xd00dfeed  // FDT blob magic number
 
-// Fallback addresses used by other platforms (T1100Pkg / rooPkg)
-#define DTB_SCAN_ADDR_0 0x14000000  // T1100Pkg --dtb_offset
-#define DTB_SCAN_ADDR_1 0x07808000  // rooPkg --dtb_offset
+# Fallback addresses: kernel load address + potential offsets.
+// LK loads kernel at 0x40078000 + 0x8000 = 0x40080000.
+// We scan starting from there.
+#define DTB_SCAN_ADDR_0 0x40080000
+#define DTB_SCAN_ADDR_1 0x40100000
+#define DTB_SCAN_ADDR_2 0x40800000
+#define DTB_SCAN_ADDR_3 0x14000000  // T1100Pkg --dtb_offset
+#define DTB_SCAN_ADDR_4 0x07808000  // rooPkg --dtb_offset
 
 /**
   Scans memory for an FDT blob by checking the magic number at the given address.
@@ -85,25 +90,46 @@ MT6795DxeEntryPoint (
   }
 
   //
-  // Method 2: Scan at known fallback addresses (T1100Pkg / rooPkg pattern).
+  // Method 2: Scan at known fallback addresses.
   //
   if (Dtb == NULL) {
     Dtb = ScanForDtb (DTB_SCAN_ADDR_0);
     if (Dtb != NULL) {
-      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx (T1100Pkg pattern)\n", DTB_SCAN_ADDR_0));
+      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx (LK load address)\n", DTB_SCAN_ADDR_0));
     }
   }
 
   if (Dtb == NULL) {
     Dtb = ScanForDtb (DTB_SCAN_ADDR_1);
     if (Dtb != NULL) {
-      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx (rooPkg pattern)\n", DTB_SCAN_ADDR_1));
+      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx\n", DTB_SCAN_ADDR_1));
+    }
+  }
+
+  if (Dtb == NULL) {
+    Dtb = ScanForDtb (DTB_SCAN_ADDR_2);
+    if (Dtb != NULL) {
+      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx\n", DTB_SCAN_ADDR_2));
+    }
+  }
+
+  if (Dtb == NULL) {
+    Dtb = ScanForDtb (DTB_SCAN_ADDR_3);
+    if (Dtb != NULL) {
+      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx (T1100Pkg pattern)\n", DTB_SCAN_ADDR_3));
+    }
+  }
+
+  if (Dtb == NULL) {
+    Dtb = ScanForDtb (DTB_SCAN_ADDR_4);
+    if (Dtb != NULL) {
+      DEBUG ((DEBUG_INFO, "MT6795Dxe: DTB found at 0x%lx (rooPkg pattern)\n", DTB_SCAN_ADDR_4));
     }
   }
 
   if (Dtb == NULL) {
     DEBUG ((DEBUG_ERROR,
-            "MT6795Dxe: No DTB found — PcdDeviceTreeStore=0x%lx, no FDT magic at 0x14000000 or 0x07808000\n",
+            "MT6795Dxe: No DTB found — PcdDeviceTreeStore=0x%lx, no FDT magic at scan addresses\n",
             DtbAddr));
     return EFI_NOT_FOUND;
   }

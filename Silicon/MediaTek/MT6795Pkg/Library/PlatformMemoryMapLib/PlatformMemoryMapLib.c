@@ -8,7 +8,7 @@ static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {
     {"Periphs",           0x00000000, 0x1B000000,  AddMem, MEM_RES, UNCACHEABLE,  RtCode,   NS_DEVICE},
 
     //--------------------- DDR --------------------- */
-    // 0x040000000 - 0x140000000 (0x100000000)
+    // 0x040000000 - 0x100000000 (3GB top @ 0xC0000000 is more common for 6795)
     {"DDR Memory 1",      0x40000000, 0x00C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN},
     {"UEFI Stack",        0x40C00000, 0x00040000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK},
     {"CPU Vectors",       0x40C40000, 0x00010000, AddMem, SYS_MEM, SYS_MEM_CAP, BsCode, WRITE_BACK},
@@ -35,7 +35,7 @@ static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {
     {"DDR Memory 10",     0x9d500000, 0x000f0000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK},
     {"VPU Mem",           0x9d5f0000, 0x02a10000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
     {"DDR Memory 11",     0xa0000000, 0x20000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK},  // MT6795 3GB DRAM top 0xC0000000
-//------------------- Terminator for MMU ---------------------
+/*------------------- Terminator for MMU ---------------------*/
 {"Terminator", 0, 0, 0, 0, 0, 0, 0}};
 
 ARM_MEMORY_REGION_DESCRIPTOR_EX *GetPlatformMemoryMap()

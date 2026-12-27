@@ -15,7 +15,7 @@ DEVICE_DXE_FV_COMPONENTS       = MT6795Pkg/MT6795Pkg.fdf.inc
 
 [PcdsFixedAtBuild.common]
 gArmTokenSpaceGuid.PcdSystemMemoryBase|0x40000000
-gArmTokenSpaceGuid.PcdSystemMemorySize|0x100000000 # 4GB
+gArmTokenSpaceGuid.PcdSystemMemorySize|0xC0000000 # 3GB
 gArmTokenSpaceGuid.PcdCpuVectorBaseAddress|0x40C40000
 gEmbeddedTokenSpaceGuid.PcdPrePiStackBase|0x40C00000
 gEmbeddedTokenSpaceGuid.PcdPrePiStackSize|0x00040000
@@ -23,7 +23,7 @@ gMediaTekTokenSpaceGuid.PcdUefiMemPoolBase|0x40C50000
 gMediaTekTokenSpaceGuid.PcdUefiMemPoolSize|0x075b0000
 gMT6795SoCPkgTokenSpaceGuid.PcdDeviceTreeStore|0x0  # 0 = use scan fallback in MT6795Dxe
 
-  # Simple Framebuffer (MT6795 panel: 1440x2560 AMOLED)
+  # Simple Framebuffer (BLU Pure XL: Samsung S6E3HA0 1440x2560 WQHD AMOLED)
   gMediaTekTokenSpaceGuid.PcdMipiFrameBufferWidth|1440
   gMediaTekTokenSpaceGuid.PcdMipiFrameBufferHeight|2560
   gMediaTekTokenSpaceGuid.PcdMipiFrameBufferAddress|0x7ec50000

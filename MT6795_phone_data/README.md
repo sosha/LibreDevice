@@ -18,11 +18,11 @@ From stock firmware ZIP:
 Source: `arch/arm64/boot/dts/mediatek/mt6795-blu-pure-xl.dts`
 - compatible = "blu,pure-xl", "mediatek,mt6795"
 - Model: BLU Pure XL
-- Memory: 2GB @ 0x40000000 (from stock)
-- uart1: console, i2c1: FT5x06/GT9XX touch, lcm0: R63417 FHD DSI
+- Memory: 3GB @ 0x40000000 (from lk.bin / stock ROM)
+- uart1: console (ttyMT0), i2c1: FT5x06/GT9XX touch, lcm0: Samsung S6E3HA0 WQHD AMOLED CMD
 - pinctrl/regulators preserved from stock_boot.dts
 
 Compiled & verified:
 ```bash
-dtc -I dts -O dtb -o mt6795-blu-pure-xl.dtb arch/arm64/boot/dts/mediatek/mt6795-blu-pure-xl.dts
+dtc -I dts -O dtb -o mt6795-blu-pure-xl.dtb MT6795_stock_boot.dts
 ```

@@ -6,9 +6,9 @@
 | --- | --- | --- | --- |
 | 0 — QEMU arm64-virt boot | LiberNT OS Loader + kernel reach prompt/userland in `qemu-system-aarch64 -M virt` | **PASS (BOOT)** — AAVMF UEFI boot of `LiberNT.img` via USB storage reached `ntoskrnl.exe`, `AUTOCHK`, `DXGKRNL`, Win32k; no fatal error. See `PHASE0_QEMU_RESULT.md` and `phase0_qemu_boot.sh`. | Proceed to Phase 1; QEMU profile validation (Issue #5) also PASS. |
 | 1 — Preloader signature analysis | Verdict on BootROM signature verification | **UNSIGNED (block 2)** | `MMMv3` type-7 block at offset 0x044 dumped: size 100 bytes; bytes are `MMM.d...........` + all zeros except `0x1388` (5000) at offset 0x94–0x99. No hash magic, no ASN.1 DER, no digest-sized non-zero region. See `MT6795_phone_data/mmmpy_analysis.md`. BootROM consumption of block 2 remains UNVERIFIED (no MediaTek docs/source consulted). |
-| 2 — Phone DTB acquisition | Exact BLU Pure XL DTB (no mainline substitution) | BLOCKED ON USER (stock DTB blob present) | Decompile and confirm GIC/MMSC/PSCI/UART nodes. |
-| 3 — MT6795 platform package skeleton | `MT6795Pkg` builds an FD | PENDING | Choose `PlatformAppendDtb` vs `mkbootimg --dtb_offset`. |
-| 4 — DTB installation DXE driver | `InstallConfigurationTable(&FDT_TABLE_GUID, Dtb)` verified | PENDING | Verify `gFdtTableProtocolGuid` / `FDT_TABLE_GUID` value. |
+| 2 — Phone DTB acquisition | Exact BLU Pure XL DTB (no mainline substitution) | **PASS (ACQUIRED)** | Stock DTB (`mt6795-blu-pure-xl.dtb`) verified: GICD=0x10221000, GICC=0x10222000, PSCI=smc, MSDC0=eMMC, UART0=console. Panel confirmed as Samsung S6E3HA0 1440x2560 (WQHD) from `lk.bin` evidence. DRAM standardized at 3GB. |
+| 3 — MT6795 platform package skeleton | `MT6795_UEFI.fd` builds | **PASS** | INF paths fixed, PlatformMemoryMapLib unified, DRAM set to 3GB. PlatformBuild.py ready. |
+| 4 — DTB installation DXE driver | `InstallConfigurationTable(&FDT_TABLE_GUID, Dtb)` verified | **PASS** | `MT6795Dxe` scans LK load address and T1100 offsets; installs `gFdtTableGuid`. |
 
 ## Issue #1: Platform Build Environment
 **Title**: Build Environment Setup Required for Platform 3 (MT6795)

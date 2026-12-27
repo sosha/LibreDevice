@@ -24,4 +24,4 @@
   gArmPlatformTokenSpaceGuid.PcdClusterCount|2
 
 [LibraryClasses.common]
-  PlatformMemoryMapLib|MT6795Pkg/Library/PlatformMemoryMapLib/PlatformMemoryMapLib.inf
+  PlatformMemoryMapLib|Silicon/MediaTek/MT6795Pkg/Library/PlatformMemoryMapLib/PlatformMemoryMapLib.inf

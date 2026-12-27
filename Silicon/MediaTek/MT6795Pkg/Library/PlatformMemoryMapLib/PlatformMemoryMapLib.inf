@@ -1,93 +1,28 @@
-[Configuration]
-  SOC_NAME = MT6795
-  SOC_VERSION = 1.0
-  SOC_ARCH = ARM64
-  SOC_FAMILY = MediaTek
+## @file
+# PlatformMemoryMapLib
+# 
+# Copyright (c) DuoWoA authors. All rights reserved.
+# Copyright (c) Renegade Project. All rights reserved.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = PlatformMemoryMapLib
+  FILE_GUID                      = 7D4C9A21-3B5E-4F60-8A17-2C9E5B0D4416
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformMemoryMapLib
 
-[MemoryMap]
-  MemoryMap = [
-    {
-      'PhysicalBase' : 0x00000000,
-      'PhysicalSize' : 0x10000000,
-      'Type' : 'Conventional Memory',
-      'CpuPhysicalBase' : 0x00000000,
-      'CpuPhysicalSize' : 0x00000000
-    },
-    {
-      'PhysicalBase' : 0x10000000,
-      'PhysicalSize' : 0x80000000,
-      'Type' : 'Conventional Memory',
-      'CpuPhysicalBase' : 0x40000000,
-      'CpuPhysicalSize' : 0x40000000
-    },
-    {
-      'PhysicalBase' : 0x10221000,
-      'PhysicalSize' : 0x00010000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x10221000,
-      'CpuPhysicalSize' : 0x00010000
-    },
-    {
-      'PhysicalBase' : 0x10222000,
-      'PhysicalSize' : 0x00010000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x10222000,
-      'CpuPhysicalSize' : 0x00010000
-    },
-    {
-      'PhysicalBase' : 0x11002000,
-      'PhysicalSize' : 0x00001000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11002000,
-      'CpuPhysicalSize' : 0x00001000
-    },
-    {
-      'PhysicalBase' : 0x11003000,
-      'PhysicalSize' : 0x00001000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11003000,
-      'CpuPhysicalSize' : 0x00001000
-    },
-    {
-      'PhysicalBase' : 0x11004000,
-      'PhysicalSize' : 0x00001000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11004000,
-      'CpuPhysicalSize' : 0x00001000
-    },
-    {
-      'PhysicalBase' : 0x11005000,
-      'PhysicalSize' : 0x00001000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11005000,
-      'CpuPhysicalSize' : 0x00001000
-    },
-    {
-      'PhysicalBase' : 0x11230000,
-      'PhysicalSize' : 0x00010000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11230000,
-      'CpuPhysicalSize' : 0x00010000
-    },
-    {
-      'PhysicalBase' : 0x11240000,
-      'PhysicalSize' : 0x00010000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11240000,
-      'CpuPhysicalSize' : 0x00010000
-    },
-    {
-      'PhysicalBase' : 0x11250000,
-      'PhysicalSize' : 0x00010000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11250000,
-      'CpuPhysicalSize' : 0x00010000
-    },
-    {
-      'PhysicalBase' : 0x11260000,
-      'PhysicalSize' : 0x00010000,
-      'Type' : 'Reserved',
-      'CpuPhysicalBase' : 0x11260000,
-      'CpuPhysicalSize' : 0x00010000
-    }
-  ]
+[Sources]
+  PlatformMemoryMapLib.c
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  MediaTekPkg/MediaTekPkg.dec
+  Silicon/MediaTek/MT6795Pkg/MT6795.dec
+
+[LibraryClasses]
+  BaseLib
