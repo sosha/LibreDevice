@@ -28,7 +28,6 @@ APRIORI DXE {
 
   INF MediaTekPkg/Drivers/MtkGpioDxe/MtkGpioDxe.inf
   INF MediaTekPkg/Drivers/PmicWrapperDxe/PmicWrapperDxe.inf
-  INF MediaTekPkg/Drivers/MT6358PmicDxe/MT6358PmicDxe.inf
 
   INF EmbeddedPkg/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf
   INF MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
@@ -39,7 +38,6 @@ APRIORI DXE {
 
   INF MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe.inf
   INF MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
-  INF MediaTekPkg/Drivers/RamDiskDxe/RamDiskDxe.inf
 
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 

@@ -28,4 +28,4 @@ gMT6795SoCPkgTokenSpaceGuid.PcdDeviceTreeStore|0x0  # 0 = use scan fallback in M
   gMediaTekTokenSpaceGuid.PcdMipiFrameBufferHeight|2560
   gMediaTekTokenSpaceGuid.PcdMipiFrameBufferAddress|0x7ec50000
 
-!include Silicon/MediaTek/MT6795Pkg/MT6795.dsc
+!include MT6795Pkg/MT6795.dsc

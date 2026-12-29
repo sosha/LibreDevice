@@ -146,6 +146,7 @@ class PlatformBuilder (UefiBuilder, BuildSettingsManager):
         # MediaTekCommonDsc.inc carries a GCC5 section, so default to GCC5.
         # Override with stuart's toolchain option if clang is installed.
         self.env.SetValue ("TOOL_CHAIN_TAG", "GCC5", "set default to GCC5 (host has no clang)")
+        self.env.SetValue ("GCC5_AARCH64_PREFIX", "aarch64-linux-gnu-", "host has aarch64-linux-gnu cross toolchain")
         self.env.SetValue ("EMPTY_DRIVE", "FALSE", "Default to false")
         self.env.SetValue ("RUN_TESTS", "FALSE", "Default to false")
         self.env.SetValue ("SHUTDOWN_AFTER_RUN", "FALSE", "Default to false")
@@ -253,6 +254,12 @@ class PlatformBuilder (UefiBuilder, BuildSettingsManager):
         fd_path = os.path.join(self.PlatformGetOutDir(), "FV", f"{platform.upper()}_UEFI.fd.shimmed.gz.dtb")
 
         try:
+            # Addresses pin the header values from the stock BLU Pure XL
+            # boot.img header (read from AINAOS/reference/firmware/boot.img):
+            #   kernel_addr=0x40080000 ramdisk_addr=0x44000000
+            #   second_addr=0x40f00000 tags_addr=0x4e000000
+            #   page_size=2048 cmdline="bootopt=64S3,32N2,64N2"
+            # mkbootimg computes each address as base + *_offset.
             subprocess.run(
                 ["mkbootimg",
                 "--cmdline", "bootopt=64S3,32N2,64N2",
@@ -260,9 +267,9 @@ class PlatformBuilder (UefiBuilder, BuildSettingsManager):
                 "--pagesize", "2048",
                 "--base", "0x40078000",
                 "--kernel_offset", "0x00008000",
-                "--second_offset", "0xbff88000",
-                "--tags_offset", "0x13f88000",
-                "--ramdisk_offset", "0x14f88000",
+                "--ramdisk_offset", "0x03f88000",
+                "--second_offset", "0x00e88000",
+                "--tags_offset", "0x0df88000",
                 "--kernel", fd_path,
                 "--output", bootimg_out],
                 check=True

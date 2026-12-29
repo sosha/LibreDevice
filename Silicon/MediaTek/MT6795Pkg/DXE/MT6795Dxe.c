@@ -25,7 +25,7 @@
 
 #define FDT_MAGIC     0xd00dfeed  // FDT blob magic number
 
-# Fallback addresses: kernel load address + potential offsets.
+// Fallback addresses: kernel load address + potential offsets.
 // LK loads kernel at 0x40078000 + 0x8000 = 0x40080000.
 // We scan starting from there.
 #define DTB_SCAN_ADDR_0 0x40080000

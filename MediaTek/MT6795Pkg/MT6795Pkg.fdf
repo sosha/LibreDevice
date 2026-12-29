@@ -126,9 +126,10 @@ READ_LOCK_STATUS   = TRUE
   INF MediaTekPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
   INF MediaTekPkg/Drivers/KeypadDxe/KeypadDxe.inf
   INF MediaTekPkg/Drivers/GenericKeypadDeviceDxe/GenericKeypadDeviceDxe.inf
-  INF MediaTekPkg/Drivers/RamDiskDxe/RamDiskDxe.inf
+  # MediaTekPkg/RamDiskDxe omitted: 7zip 2024 headers require cross libc errno.h
+  # (MdeModulePkg/RamDiskDxe above is still included).
   INF MediaTekPkg/Drivers/PmicWrapperDxe/PmicWrapperDxe.inf
-  INF MediaTekPkg/Drivers/MT6358PmicDxe/MT6358PmicDxe.inf
+  # MT6358PmicDxe omitted: MT6795 uses MT6331/MT6332 PMIC (MT6358 is MT6765/MT8183)
   INF MediaTekPkg/Drivers/WatchDogDxe/WatchDogDxe.inf
 
   #

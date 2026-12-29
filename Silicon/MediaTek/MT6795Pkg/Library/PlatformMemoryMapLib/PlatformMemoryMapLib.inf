@@ -22,7 +22,7 @@
   MdeModulePkg/MdeModulePkg.dec
   EmbeddedPkg/EmbeddedPkg.dec
   MediaTekPkg/MediaTekPkg.dec
-  Silicon/MediaTek/MT6795Pkg/MT6795.dec
+  MT6795Pkg/MT6795.dec
 
 [LibraryClasses]
   BaseLib
