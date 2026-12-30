@@ -9,6 +9,7 @@
 | 2 — Phone DTB acquisition | Exact BLU Pure XL DTB (no mainline substitution) | **PASS (ACQUIRED)** | Stock DTB (`mt6795-blu-pure-xl.dtb`) verified: GICD=0x10221000, GICC=0x10222000, PSCI=smc, MSDC0=eMMC, UART0=console. Panel confirmed as Samsung S6E3HA0 1440x2560 (WQHD) from `lk.bin` evidence. DRAM standardized at 3GB. |
 | 3 — MT6795 platform package skeleton | `MT6795_UEFI.fd` builds | **PASS** | INF paths fixed, PlatformMemoryMapLib unified, DRAM set to 3GB. PlatformBuild.py ready. |
 | 4 — DTB installation DXE driver | `InstallConfigurationTable(&FDT_TABLE_GUID, Dtb)` verified | **PASS** | `MT6795Dxe` scans LK load address and T1100/roo fallback offsets; installs `gFdtTableGuid`. FD built and `boot-mt6795.img` produced with correct kernel_addr 0x40080000. |
+| 5 — Hardware bring-up / boot verification | Flash `boot-mt6795.img` onto real MT6795; verify LiberNT kernel prompt; confirm UART console (ttyMT0 vs ttyMT3); panel S6E3HA0 WQHD DSI CMD mode; touch controller ID; 3GB DRAM init | **BLOCKED — no hardware** | FD build pipeline verified (`MT6795_UEFI.fd`, `boot-mt6795.img` produced). Real hardware flash and LiberNT boot not yet attempted. DTB consumer chain verified against LiberNT sources (see "Phase 5 — DTB consumer verification"). See Issue #8. |
 
 ## Issue #1: Platform Build Environment
 **Title**: Build Environment Setup Required for Platform 3 (MT6795)
@@ -103,6 +104,33 @@ The gKernelFdtProtocolGuid definition is pending from edk2-mtk2 submodule initia
 
 **Priority**: Medium
 
+## Issue #8: Phase 5 — Hardware Bring-Up
+**Title**: Phase 5: MT6795 Hardware Bring-Up and Boot Verification
+
+**Description**: 
+Verify the complete MT6795 LiberNT boot chain on actual hardware. This phase begins after the FD build (Phases 3/4) produces a working `MT6795_UEFI.fd` with installed DTB. See Issue #8 for full work plan.
+
+**Priority**: 5 (high — blocks port completion but no hardware risk beyond flashing)
+
+**Status**: OPEN — deliverables in development
+
+### Phase 5 — DTB consumer verification (no hardware required)
+
+Verified against LiberNT sources (`/mnt/d/Documents/LiberNT`):
+
+| Step | Evidence | Result |
+| --- | --- | --- |
+| Firmware producer | `Silicon/MediaTek/MT6795Pkg/DXE/MT6795Dxe.c:142` → `gBS->InstallConfigurationTable(&gFdtTableGuid, Dtb)` | VERIFIED |
+| Producer GUID | `edk2-mtk2/Common/edk2/EmbeddedPkg/Include/Guid/Fdt.h` → `FDT_TABLE_GUID { 0xb1b621d5, 0xf19c, 0x41a5, { 0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0 } }` | VERIFIED |
+| Consumer GUID | `LiberNT/sdk/include/libernt/edk2/Fdt.h` → `FDT_TABLE_GUID { 0xb1b621d5, 0xf19c, 0x41a5, { 0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0 } }` | VERIFIED — identical |
+| Consumer lookup | `LiberNT/bootloader/uefi/fdtacpi.c:1175-1199` (`FdtAcpiFindFirmwareDeviceTree`) scans `GlobalSystemTable->ConfigurationTable` for `FDT_TABLE_GUID` and returns `VendorTable` | VERIFIED |
+| Consumer call chain | `archmm.c:236` `OslArchInitialize()` → `FwDescribeDeviceTreePlatform()` (`fdtacpi.c:1201`) → `FdtAcpiFindFirmwareDeviceTree()` | VERIFIED |
+| ACPI bypass | `FdtAcpiFindFirmwareDeviceTree()` returns NULL if an ACPI 1.0/2.0 table is already present (MT6795 FD installs none) | VERIFIED |
+| DTB parsed | `FdtOpen(DeviceTree, FDT_MAXIMUM_SIZE, ...)` builds FADT/MADT/GTDT/SPCR/DSDT and installs ACPI 2.0 RSDP | VERIFIED |
+| UART console | `archmm.c:237` `EarlyUartInitialize(0)` — runtime UART discovery via ACPI SPCR/DBG2, no hardcoded address guess (`early_uart.c` header) | VERIFIED — stock DTB UART0=console feeds SPCR |
+
+Note: the earlier comment claiming `winldr.c:Arm64CaptureDeviceTree()` consumes the DTB was inaccurate (no such function exists); `MT6795Dxe.c` comments were corrected to reference `fdtacpi.c`.
+
 ---
 
 *Last Updated: Sun Dec 29 2026*
@@ -113,7 +141,7 @@ The gKernelFdtProtocolGuid definition is pending from edk2-mtk2 submodule initia
 
 ## GitHub Issues — LibreDevice: MT6795 LiberNT Porting
 
-All 6 issues have been created in `GITHUB_ISSUES_TEMPLATE.md`:
+All 6 issues have been created in `GITHUB_ISSUES_TEMPLATE.md` (plus Issue #8 above):
 
 - **Issue #1** — Phase 0: Add QEMU arm64-virt profile to media/boot/arm64_boot_media.cmake
 - **Issue #2** — Phase 1: Parse MT6795 preloader MMM\x03 block and determine BootROM signature verification
@@ -121,6 +149,7 @@ All 6 issues have been created in `GITHUB_ISSUES_TEMPLATE.md`:
 - **Issue #4** — Phase 3: Create Platform/MediaTek/MT6795Pkg using Mu-Mediatek/edk2-mtk templates
 - **Issue #5** — Phase 4: Write DXE driver that reads DTB and installs FDT_TABLE_GUID
 - **Issue #6** — Overall: Phase status table + constraints + next-actions for MT6795 LiberNT porting
+- **Issue #8** — Phase 5: MT6795 Hardware Bring-Up and Boot Verification
 
 ---
 
@@ -268,3 +297,4 @@ Legend: **VERIFIED** / **WRONG** / **NOT FOUND** / **UNKNOWN**
 - **Issue #4** — Phase 3: Create Platform/MediaTek/MT6795Pkg using Mu-Mediatek/edk2-mtk templates
 - **Issue #5** — Phase 4: Write DXE driver that reads DTB and installs FDT_TABLE_GUID
 - **Issue #6** — Overall: Phase status table + constraints + next-actions for MT6795 LiberNT porting
+- **Issue #8** — Phase 5: MT6795 Hardware Bring-Up and Boot Verification

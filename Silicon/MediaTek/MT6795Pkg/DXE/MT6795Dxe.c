@@ -4,7 +4,9 @@
  * MT6795 Platform DXE Driver
  *
  * Installs the DTB into the UEFI Configuration Table as FDT_TABLE_GUID
- * so that LiberNT's winldr.c and fdtacpi.c can locate it.
+ * so that LiberNT's bootloader can locate it. The consumer is
+ * bootloader/uefi/fdtacpi.c:FdtAcpiFindFirmwareDeviceTree(), called from
+ * FwDescribeDeviceTreePlatform() via OslArchInitialize().
  *
  * The DTB is appended to the gzipped UEFI FD by PlatformAppendDtb() in
  * PlatformBuild.py (edk2-mtk pattern), then loaded into memory by the
@@ -136,8 +138,10 @@ MT6795DxeEntryPoint (
 
   //
   // Install the DTB into the UEFI Configuration Table as FDT_TABLE_GUID.
-  // LiberNT's winldr.c:Arm64CaptureDeviceTree() and
-  // fdtacpi.c:FdtAcpiParseTables() locate the DTB via this table.
+  // LiberNT consumes this in fdtacpi.c:FdtAcpiFindFirmwareDeviceTree()
+  // (fdtacpi.c:1175), reached via FwDescribeDeviceTreePlatform().
+  // GUID verified identical: {0xb1b621d5,0xf19c,0x41a5,
+  // {0x83,0x0b,0xd9,0x15,0x2c,0x69,0xaa,0xe0}}.
   //
   Status = gBS->InstallConfigurationTable (&gFdtTableGuid, Dtb);
   if (EFI_ERROR (Status)) {
